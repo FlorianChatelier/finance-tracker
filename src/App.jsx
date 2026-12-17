@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { load, persist, withSnapshot, curMonth, LKEY, lineCount, addYear } from './store.js';
 import { LICENCE } from './config.js';
 import { Icon, Logo, Toast, Confirm } from './ui.jsx';
+import { applyIcon } from './icon.js';
 import Wizard from './views/Wizard.jsx';
 import Overview from './views/Overview.jsx';
 import Budget from './views/Budget.jsx';
@@ -25,7 +26,9 @@ function applyLook(theme, c) {
     [['--hero', c.hero], ['--on-hero', oh], ['--pri', c.hero], ['--on-pri', oh], ['--B', c.hero], ['--on-B', oh], ['--acc', c.acc], ['--c1', c.acc]].forEach(([k, v]) => st.setProperty(k, v));
     if (c.dark && oh === '#121314') { st.setProperty('--pri', c.hero); }
   } else { r.dataset.style = theme; delete r.dataset.custom; }
-  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = theme === 'custom' ? (c.dark ? '#0f1012' : '#f2f1ec') : THEME_COLOR[theme];
+  const bg = theme === 'custom' ? (c.dark ? '#0f1012' : '#f2f1ec') : THEME_COLOR[theme];
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = bg;
+  applyIcon(bg);
 }
 
 export default function App() {
