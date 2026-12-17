@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import { MONTHS, amt, num, r2, money0, pct } from './store.js';
+import { t, pc } from './i18n.js';
+const tr = s => t(s);
 const NOW = new Date();
 
 export const PAL = ['var(--c1)', 'var(--c3)', 'var(--c4)', 'var(--c7)', 'var(--c6)', 'var(--c5)', 'var(--c2)'];
@@ -33,7 +35,7 @@ export function Amount({ value, onCommit, label, className = 'cell', placeholder
     onFocus={e => { focused.current = true; e.target.select(); }} onChange={e => setV(e.target.value)} onBlur={commit}
     onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur(); }} />;
 }
-export function Name({ value, onCommit, label, className = 'name', fallback = 'Ligne', autoFocus }) {
+export function Name({ value, onCommit, label, className = 'name', fallback = t('Ligne'), autoFocus }) {
   const [v, setV] = useState(value);
   useEffect(() => setV(value), [value]);
   return <input className={className} value={v} aria-label={label} maxLength={60} autoFocus={autoFocus}
@@ -44,9 +46,9 @@ export function Name({ value, onCommit, label, className = 'name', fallback = 'L
 
 export function MonthPicker({ m, setM, year }) {
   return <div className="mpick">
-    <button className="ib" onClick={() => setM((m + 11) % 12)} aria-label="Mois précédent">{Icon.l}</button>
-    <select value={m} onChange={e => setM(+e.target.value)} aria-label="Mois">{(NOW.getFullYear() === year ? [...Array(12).keys()].map(i => (i + NOW.getMonth()) % 12) : [...Array(12).keys()]).map(i => <option key={i} value={i}>{MONTHS[i]}{i === NOW.getMonth() && NOW.getFullYear() === year ? ' (ce mois-ci)' : ''}</option>)}</select>
-    <button className="ib" onClick={() => setM((m + 1) % 12)} aria-label="Mois suivant">{Icon.r}</button>
+    <button className="ib" onClick={() => setM((m + 11) % 12)} aria-label={t('Mois précédent')}>{Icon.l}</button>
+    <select value={m} onChange={e => setM(+e.target.value)} aria-label={t('Mois')}>{(NOW.getFullYear() === year ? [...Array(12).keys()].map(i => (i + NOW.getMonth()) % 12) : [...Array(12).keys()]).map(i => <option key={i} value={i}>{MONTHS[i]}{i === NOW.getMonth() && NOW.getFullYear() === year ? t(' (ce mois-ci)') : ''}</option>)}</select>
+    <button className="ib" onClick={() => setM((m + 1) % 12)} aria-label={t('Mois suivant')}>{Icon.r}</button>
   </div>;
 }
 
@@ -57,7 +59,7 @@ export function Donut({ parts, total, center, sub }) {
   const R = 52, C = 2 * Math.PI * R, T = total || parts.reduce((a, p) => a + p.v, 0) || 1;
   let off = 0;
   return <div className="donut">
-    <svg viewBox="0 0 140 140" role="img" aria-label="Répartition">
+    <svg viewBox="0 0 140 140" role="img" aria-label={t('Répartition')}>
       <circle cx="70" cy="70" r={R} fill="none" stroke="var(--track)" strokeWidth="18" />
       {parts.map((p, i) => { const len = Math.max(0, p.v / T * C - (parts.length > 1 ? 3 : 0)); const el = <circle key={i} cx="70" cy="70" r={R} fill="none" stroke={p.col} strokeWidth="18" strokeDasharray={len + ' ' + (C - len)} strokeDashoffset={-off} transform="rotate(-90 70 70)" strokeLinecap="butt" />; off += p.v / T * C; return el; })}
     </svg>
@@ -75,7 +77,7 @@ export function Ring({ k, label, value, p, target, ok }) {
       <circle cx="40" cy="40" r={R} fill="none" stroke={'var(--' + k + ')'} strokeWidth="9" strokeDasharray={len + ' ' + C} transform="rotate(-90 40 40)" strokeLinecap="round" />
       <circle cx={tx} cy={ty} r="3.5" fill="var(--ink)" />
     </svg>
-    <div><div className="rl">{label}</div><div className="rv">{pct(p)} <span className={ok ? 'ok' : 'ko'}>{ok ? 'OK' : 'objectif ' + target + ' %'}</span></div><div className="rs">{money0(value)}</div></div>
+    <div><div className="rl">{label}</div><div className="rv">{pct(p)} <span className={ok ? 'ok' : 'ko'}>{ok ? 'OK' : t('objectif') + ' ' + pc(target)}</span></div><div className="rs">{money0(value)}</div></div>
   </div>;
 }
 
@@ -86,7 +88,7 @@ export function Bar({ p, color, over }) {
 export function Toast({ t, onClose }) {
   useEffect(() => { if (!t) return; const id = setTimeout(onClose, 5000); return () => clearTimeout(id); }, [t]);
   if (!t) return null;
-  return <div className="toast" role="status"><span>{t.msg}</span>{t.undo && <button onClick={() => { t.undo(); onClose(); }}>Annuler</button>}</div>;
+  return <div className="toast" role="status"><span>{t.msg}</span>{t.undo && <button onClick={() => { t.undo(); onClose(); }}>{tr('Annuler')}</button>}</div>;
 }
 
 export function Confirm({ c, onClose }) {
@@ -95,21 +97,21 @@ export function Confirm({ c, onClose }) {
   if (!c) return null;
   return <div className="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlt" onClick={e => e.target === e.currentTarget && onClose()}>
     <div className="dbox"><h2 id="dlt">{c.title}</h2><p className="mut">{c.text}</p>
-      <div className="row end"><button className="btn" ref={ref} onClick={onClose}>Annuler</button><button className="btn pri" onClick={() => { onClose(); c.ok(); }}>{c.okLabel}</button></div></div>
+      <div className="row end"><button className="btn" ref={ref} onClick={onClose}>{t('Annuler')}</button><button className="btn pri" onClick={() => { onClose(); c.ok(); }}>{c.okLabel}</button></div></div>
   </div>;
 }
 
 export function ThemePicker({ themes, value, onChange }) {
-  return <div className="themes" role="radiogroup" aria-label="Style">
+  return <div className="themes" role="radiogroup" aria-label={t('Style')}>
     {themes.map(t => <button key={t.id} role="radio" aria-checked={value === t.id} className="theme" onClick={() => onChange(t.id)}>
       <span className="tsw">{t.sw ? t.sw.map((c, i) => <i key={i} style={{ background: c }} />) : <i className="rainbow" />}</span>
-      <b>{t.name}</b><span>{t.desc}</span>
+      <b>{tr(t.name)}</b><span>{tr(t.desc)}</span>
     </button>)}
   </div>;
 }
 
 /* Bulle d'aide : un « i » discret, s'ouvre au toucher ou au clic. */
-export function Tip({ children, label = 'Aide' }) {
+export function Tip({ children, label = t('Aide') }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null), pop = useRef(null);
   useLayoutEffect(() => {
@@ -140,19 +142,19 @@ function Grid({ label, value, onPick }) {
 /* Personnaliser : couleur principale, accent, fond clair ou sombre */
 export function CustomColors({ value, onChange }) {
   return <div className="custom">
-    <Grid label="Couleur principale" value={value.hero} onPick={c => onChange({ ...value, hero: c })} />
-    <Grid label="Couleur d’accent" value={value.acc} onPick={c => onChange({ ...value, acc: c })} />
-    <div className="fl">Fond<div className="seg" role="radiogroup" aria-label="Fond">
-      <button type="button" role="radio" aria-checked={!value.dark} onClick={() => onChange({ ...value, dark: false })}>Clair</button>
-      <button type="button" role="radio" aria-checked={!!value.dark} onClick={() => onChange({ ...value, dark: true })}>Sombre</button></div></div>
+    <Grid label={t('Couleur principale')} value={value.hero} onPick={c => onChange({ ...value, hero: c })} />
+    <Grid label={t('Couleur d’accent')} value={value.acc} onPick={c => onChange({ ...value, acc: c })} />
+    <div className="fl">{t('Fond')}<div className="seg" role="radiogroup" aria-label={t('Fond')}>
+      <button type="button" role="radio" aria-checked={!value.dark} onClick={() => onChange({ ...value, dark: false })}>{t('Clair')}</button>
+      <button type="button" role="radio" aria-checked={!!value.dark} onClick={() => onChange({ ...value, dark: true })}>{t('Sombre')}</button></div></div>
   </div>;
 }
 
 /* Années : on passe de l'une à l'autre, ou on en ajoute une. */
 export function YearPicker({ ctx }) {
   const { S, update, say, setM } = ctx, next = Math.max(...S.years) + 1;
-  return <select className="ypick" value={S.year} aria-label="Année" onChange={e => {
-    if (e.target.value === 'add') { ctx.addYear(); say('Année ' + next + ' ajoutée, avec les montants de ' + (next - 1) + '.'); }
+  return <select className="ypick" value={S.year} aria-label={t('Année')} onChange={e => {
+    if (e.target.value === 'add') { ctx.addYear(); say(t('Année {a} ajoutée, avec les montants de {b}.', { a: next, b: next - 1 })); }
     else { const y = +e.target.value; update(d => { d.year = y; }); setM(ctx.monthFor(y)); }
-  }}>{S.years.map(y => <option key={y} value={y}>{y}</option>)}<option value="add">+ Ajouter {next}</option></select>;
+  }}>{S.years.map(y => <option key={y} value={y}>{y}</option>)}<option value="add">{t('+ Ajouter')} {next}</option></select>;
 }

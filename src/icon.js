@@ -1,3 +1,4 @@
+import { LANG } from './i18n.js';
 /* Icône de l'app aux couleurs choisies : favicon, icône d'écran d'accueil (iOS/macOS) et manifeste.
    iOS et macOS figent l'icône au moment de l'installation : pour une nouvelle couleur, on réinstalle. */
 const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16, n >> 8 & 255, n & 255]; };
@@ -37,7 +38,7 @@ export async function applyIcon(bg) {
   if (key !== last || !p180) return;
   link('apple-touch-icon', { href: p180 });
   const base = new URL('./', location.href).href;
-  const man = { name: 'Finance Tracker', short_name: 'Finance Tracker', lang: 'fr', start_url: base + '#apercu', scope: base, display: 'standalone', background_color: bg, theme_color: bg,
+  const man = { name: 'Finance Tracker', short_name: 'Finance Tracker', lang: LANG, start_url: base + '#apercu', scope: base, display: 'standalone', background_color: bg, theme_color: bg,
     icons: [{ src: p192, sizes: '192x192', type: 'image/png' }, { src: p512, sizes: '512x512', type: 'image/png' }, { src: p512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
   if (blobUrl) URL.revokeObjectURL(blobUrl);
   blobUrl = URL.createObjectURL(new Blob([JSON.stringify(man)], { type: 'application/manifest+json' }));

@@ -1,7 +1,7 @@
 {
   "name": "Finance Tracker",
   "short_name": "Finance Tracker",
-  "description": "Ton budget, tes comptes, ton patrimoine. Tes données restent sur ton appareil.",
+  "description": "Your budget, accounts and net worth. Your data stays on your device.",
   "lang": "fr",
   "start_url": "./#apercu",
   "scope": "./",

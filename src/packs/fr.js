@@ -1,12 +1,13 @@
-/* Pack France : tout ce qui est propre au pays. Un autre pays = un autre fichier, compilé à part. */
+/* French pack: French accounts (Livret A, PEA…), French wording and months. */
 export default {
   code: 'FR',
-  label: 'France',
+  label: 'Français',
   locale: 'fr-FR',
   currency: 'EUR',
   months: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'],
   monthsShort: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
   salaryLabel: 'Salaire net (après impôt)',
+  incomeCat: 'Revenus', housingCat: 'Logement', savingsCat: 'Épargne',
   incomeLines: [['Salaire net', 'sal'], ['Autres rentrées', 'other']],
 
   /* Logement : les lignes changent selon la situation, au strict minimum. */
@@ -19,7 +20,7 @@ export default {
   expenseCats: [
     { name: 'Vie quotidienne', lines: [['Courses', 'B'], ['Transports', 'B'], ['Santé', 'B']] },
     { name: 'Abonnements', lines: [['Téléphone', 'B'], ['Abonnements', 'E']] },
-    { name: 'Plaisirs', lines: [['Sorties et restaurants', 'E'], ['Shopping', 'E'], ['Voyages', 'E']] }
+    { name: 'Plaisirs', fun: true, lines: [['Sorties et restaurants', 'E'], ['Shopping', 'E'], ['Voyages', 'E']] }
   ],
 
   groups: { liq: 'Liquidités', reg: 'Épargne réglementée', inv: 'Placements', immo: 'Immobilier', other: 'Autres biens' },
@@ -45,7 +46,7 @@ export default {
   example() {
     return {
       name: 'Camille', housing: 'rent',
-      income: { 'Salaire net': 2450, 'Autres rentrées': 40 },
+      income: { sal: 2450, other: 40 },
       lines: { Loyer: 820, 'Assurance habitation': 14, 'Énergie': 55, Internet: 30, Courses: 280, Transports: 45, 'Santé': 25, 'Téléphone': 13, Abonnements: 35, 'Sorties et restaurants': 160, Shopping: 90, Voyages: 120 },
       accs: [['cc', 1450, 0], ['livretA', 6200, 150], ['lep', 3100, 100], ['pea', 4800, 200], ['av', 2300, 50]],
       debts: [{ name: 'Prêt étudiant', crd: 4200, pay: 180, rate: 1.2 }],

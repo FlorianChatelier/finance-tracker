@@ -286,3 +286,4 @@ textarea.f{min-height:120px;resize:vertical;font-family:inherit;line-height:1.5}
 
 .ypick{flex:none;width:104px;height:44px;border-radius:999px;border:0;background:var(--card);box-shadow:var(--shadow);padding:0 16px;font-weight:700;appearance:none;-webkit-appearance:none;text-align:center}
 .sign{text-align:center;color:var(--mut);font-size:13px;font-weight:600;margin:28px 0 8px}
+.langsw{display:flex;width:max-content;margin:0 0 4px auto}.langsw button{min-height:32px;padding:0 12px;font-size:13px}

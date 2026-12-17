@@ -3,6 +3,7 @@ import { load, persist, withSnapshot, curMonth, LKEY, lineCount, addYear } from 
 import { LICENCE } from './config.js';
 import { Icon, Logo, Toast, Confirm } from './ui.jsx';
 import { applyIcon } from './icon.js';
+import { t } from './i18n.js';
 import Wizard from './views/Wizard.jsx';
 import Overview from './views/Overview.jsx';
 import Budget from './views/Budget.jsx';
@@ -11,7 +12,7 @@ import Wealth from './views/Wealth.jsx';
 import Settings from './views/Settings.jsx';
 import Help from './views/Help.jsx';
 
-const TABS = [['apercu', 'Aperçu', 'home'], ['budget', 'Budget', 'budget'], ['depenses', 'Dépenses', 'plus'], ['patrimoine', 'Patrimoine', 'wealth'], ['reglages', 'Réglages', 'set']];
+const TABS = [['apercu', t('Aperçu'), 'home'], ['budget', t('Budget'), 'budget'], ['depenses', t('Dépenses'), 'plus'], ['patrimoine', t('Patrimoine'), 'wealth'], ['reglages', t('Réglages'), 'set']];
 const THEME_COLOR = { graphite: '#f2f1ec', nuit: '#0f1012', poudre: '#fbf4f1' };
 const tabFromHash = () => { const h = location.hash.slice(1); return h === 'aide' || TABS.some(t => t[0] === h) ? h : 'apercu'; };
 const initial = load();
@@ -64,10 +65,10 @@ export default function App() {
   return <>
     <header className="top"><div className="topin">
       <a className="brand" href="#apercu"><Logo /><span>{S.name ? 'Hello ' + S.name : 'Finance Tracker'}</span></a>
-      <nav className="tabs" aria-label="Navigation">
+      <nav className="tabs" aria-label={t('Navigation')}>
         {TABS.map(t => <a key={t[0]} href={'#' + t[0]} className={t[0] === 'depenses' ? 'fab' : ''} aria-current={tab === t[0] ? 'page' : undefined}>{Icon[t[2]]}<span>{t[1]}</span></a>)}
       </nav>
-      <a className="helpbtn" href="#aide" aria-label="Aide" aria-current={tab === 'aide' ? 'page' : undefined}>?</a>
+      <a className="helpbtn" href="#aide" aria-label={t('Aide')} aria-current={tab === 'aide' ? 'page' : undefined}>?</a>
     </div></header>
     <main><View ctx={ctx} /></main>
     <Toast t={toast} onClose={() => setToast(null)} />
