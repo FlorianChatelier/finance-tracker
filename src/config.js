@@ -5,8 +5,8 @@
 export const LICENCE = {
   mode: import.meta.env.VITE_LICENCE_MODE || 'free',
   provider: 'gumroad',
-  productId: 'Pw0XVy_fPjfq6PVKbED30A==',
-  buyUrl: 'https://fchatelier2.gumroad.com/l/finance-tracker',
+  productId: '',
+  buyUrl: '',
   supportUrl: '',
   demo: { maxLines: 25, wealth: false, spending: false, backup: false }
 };

@@ -1,34 +1,49 @@
-# Finance Tracker · budget personnel (React PWA)
+# Finance Tracker
 
-Live demo: https://dancing-kulfi-fe505a.netlify.app
+A simple, good-looking yearly budget app for Mac, iPhone and iPad. Free and open source.
 
-`demo/` holds the ready-to-host sale build (demo limits + licence key unlock): drag it to Netlify or any static HTTPS host.
+Finance Tracker is an installable web app (PWA): add it to your home screen or Dock and it opens like a native app. Everything stays on your device (browser storage). No account, no server, no tracking.
 
-Standalone installable budget app (PWA). One template per country: only the chosen country pack is compiled in. Data stays on the device (localStorage) with JSON export/import. No server, no Claude dependency.
+The interface is in **French** and the default country pack is **France** (Livret A, LDDS, LEP, PEL, PEA, assurance vie, with their caps).
+
+## Features
+- Guided setup in 2 minutes: income, housing (tenant / owner / hosted), daily spending, savings
+- Month-by-month budget with lines and categories you rename, add or delete (with undo)
+- "Reste à vivre", savings rate, where your salary goes, the 50/30/20 rule
+- Expense entry, planned vs actual
+- Wealth tab: accounts with French caps, assets, debts, net worth over time
+- Several years (2027, 2028…): a new year copies the previous one
+- 3 styles (Graphite, Nuit, Poudre) or your own colours; the app icon follows your colours
+- JSON backup and restore
+- Help page with tips
+
+## Use it
+Open `demo/index.html` from any static HTTPS host (Netlify, GitHub Pages, Cloudflare Pages…). The `demo/` folder is a ready-to-host build.
+
+Install: Safari on iPhone/iPad → Share → "Add to Home Screen". Safari on Mac → File → "Add to Dock".
 
 ## Build
 ```
 npm install
-npm run build            # France, free full mode -> dist-fr/
-VITE_COUNTRY=uk npx vite build   # later: needs src/packs/uk.js
-VITE_LICENCE_MODE=licence npx vite build --outDir dist-fr-vente --emptyOutDir   # sale build = demo/
+npm run build                      # France -> dist-fr/
+VITE_COUNTRY=uk npx vite build     # another country: add src/packs/uk.js first
 ```
-Upload the content of `dist-fr/` to any static HTTPS host. The JS is compiled and minified (not human-friendly), but any web app's code can still be downloaded: the licence check is a deterrent, not DRM.
+Optional paid/demo mode (licence key via Gumroad or Lemon Squeezy): `VITE_LICENCE_MODE=licence`, settings in `src/config.js`. Open source builds use the default `free` mode (everything unlocked).
 
 ## Structure
-- `src/packs/fr.js`: everything French (accounts PEA/LEP/LDDS…, caps, housing lines, default lines, example data).
-- `src/config.js`: monetization (`LICENCE`: Gumroad product id, buy link, demo limits) and styles (`THEMES`: Graphite, Nuit, Poudre, Personnaliser).
-- `src/store.js`: data model, validation, calculations, wizard build.
-- `src/views/`: Wizard, Overview, Budget, Spending, Wealth, Settings.
-- `src/styles.css`: one variable set per style (`[data-style=…]`).
+- `src/packs/fr.js`: everything country-specific (accounts, caps, housing lines, default lines, example data). Copy it to add a country.
+- `src/config.js`: styles, colour palette, optional licence mode.
+- `src/store.js`: data model, validation, calculations, setup wizard.
+- `src/icon.js`: app icon generated from the chosen colours.
+- `src/views/`: Wizard, Overview, Budget, Spending, Wealth, Settings, Help.
+- `src/styles.css`: one variable set per style.
 - `public/`: manifest, icons, service worker.
 
-## Housing (wizard step 3)
-Locataire: loyer, assurance habitation, énergie, internet. Propriétaire: crédit immobilier, charges de copro, taxe foncière, assurance habitation, énergie, internet. Hébergé: participation au logement. Everything else is minimal; users add their own lines (wizard and Budget tab).
+## Privacy
+Data lives in `localStorage` on the device only. Use Settings → Backup to export a JSON file.
 
-## Tests
-Playwright scripts (kept in the project files, `cto/budget-app/_tests/`): `t2.py` (Playwright): wizard, housing switch, custom line, carry-forward, add/rename/delete + undo, expense entry, no overflow at 390 / 820 / 1440 px, no console errors.
+## Contributing
+Issues and pull requests are welcome: new country packs, translations, fixes.
 
-
----
-Finance Tracker · par Florian Chatelier. All rights reserved.
+## License
+MIT © Florian Chatelier
