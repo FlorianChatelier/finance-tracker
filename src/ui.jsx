@@ -18,7 +18,9 @@ export const Icon = {
 };
 
 export function Logo() {
-  return <svg viewBox="0 0 64 64" aria-hidden="true" className="logo"><rect width="64" height="64" rx="18" fill="var(--hero)" /><circle cx="32" cy="32" r="18" fill="none" stroke="var(--on-hero)" strokeWidth="3" opacity=".35" /><path d="M32 13 38 32 32 51 26 32Z" fill="var(--on-hero)" /><path d="M32 13 38 32H26Z" fill="var(--acc)" /></svg>;
+  return <svg viewBox="0 0 64 64" aria-hidden="true" className="logo"><rect width="64" height="64" rx="18" fill="var(--hero)" /><circle cx="32" cy="32" r="20" fill="none" stroke="var(--on-hero)" strokeWidth="2" opacity=".35" />
+    <g transform="rotate(35 32 32)"><path d="M32 12 37 32H27Z" fill="var(--acc)" /><path d="M32 12 37 32H32Z" fill="#000" opacity=".18" /><path d="M27 32H37L32 52Z" fill="var(--on-hero)" /><path d="M32 32H37L32 52Z" fill="var(--hero)" opacity=".35" /></g>
+    <circle cx="32" cy="32" r="2.8" fill="var(--hero)" stroke="var(--on-hero)" strokeWidth="1.3" /></svg>;
 }
 
 /* Champ montant : on tape librement, la valeur part à la validation. */
